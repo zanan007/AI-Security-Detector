@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!-- <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -18,35 +18,35 @@
     <button class="tab" data-tab="audio">Audio</button>
 </div>
 
-<!-- TEXT -->
+TEXT
 <div class="tab-content active" id="text">
     <textarea id="textInput" placeholder="Enter a message to analyze..."></textarea>
     <button onclick="analyzeText()">Analyze Text</button>
     <pre id="textResult"></pre>
 </div>
 
-<!-- URL -->
+URL
 <div class="tab-content" id="url">
     <input id="urlInput" type="text" placeholder="Enter URL to analyze">
     <button onclick="analyzeURL()">Analyze URL</button>
     <pre id="urlResult"></pre>
 </div>
 
-<!-- IMAGE -->
+IMAGE
 <div class="tab-content" id="image">
     <input type="file" id="imageInput" accept="image/*">
     <button onclick="analyzeImage()">Analyze Image</button>
     <pre id="imageResult"></pre>
 </div>
 
-<!-- VIDEO -->
+VIDEO
 <div class="tab-content" id="video">
     <input type="file" id="videoInput" accept="video/*">
     <button onclick="analyzeVideo()">Analyze Video</button>
     <pre id="videoResult"></pre>
 </div>
 
-<!-- AUDIO -->
+AUDIO
 <div class="tab-content" id="audio">
     <input type="file" id="audioInput" accept="audio/*">
     <button onclick="analyzeAudio()">Analyze Audio</button>
@@ -54,5 +54,140 @@
 </div>
 
 <script src="script.js"></script>
+</body>
+</html> -->
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Security Detector | Cybersecurity Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>🔐 AI Security Detector</h1>
+        <p class="subtitle">MSc Cybersecurity Module Submission - April 2026</p>
+    </header>
+
+    <div class="tabs">
+        <button class="tab active" data-tab="text">Text</button>
+        <button class="tab" data-tab="url">URL</button>
+        <button class="tab" data-tab="image">Image</button>
+        <button class="tab" data-tab="video">Video</button>
+        <button class="tab" data-tab="audio">Audio</button>
+    </div>
+
+    <main class="container">
+        
+        <div class="tab-content active" id="text">
+            <div class="input-card">
+                <h3>Social Engineering Detection</h3>
+                <input id="textInput" placeholder="Paste a suspicious email, SMS, or message here..."></input>
+                <button onclick="analyzeText()" class="primary-btn">Analyze Message</button>
+            </div>
+
+            <div id="textResultCard" class="result-card hidden">
+                <div class="card-header">
+                    <span id="textIcon" class="status-icon">🛡️</span>
+                    <h3 id="textStatus">Analysis Ready</h3>
+                </div>
+                <div class="gauge-bg"><div id="textGauge" class="gauge-fill"></div></div>
+                <p id="textConfidence" class="confidence-text">Confidence: 0%</p>
+                <div class="debug-toggle" onclick="toggleDebug('textJSON')">View Technical JSON</div>
+                <pre id="textJSON" class="debug-pre hidden"></pre>
+            </div>
+        </div>
+
+        <div class="tab-content" id="url">
+            <div class="input-card">
+                <h3>Phishing & Malicious URL Detection</h3>
+                <input id="urlInput" type="text" placeholder="Enter URL (e.g., https://example-secure-login.com)">
+                <button onclick="analyzeURL()" class="primary-btn">Scan URL</button>
+            </div>
+
+            <div id="urlResultCard" class="result-card hidden">
+                <div class="card-header">
+                    <span id="urlIcon" class="status-icon">🛡️</span>
+                    <h3 id="urlStatus">Analysis Ready</h3>
+                </div>
+                <div class="gauge-bg"><div id="urlGauge" class="gauge-fill"></div></div>
+                <p id="urlConfidence" class="confidence-text">Confidence: 0%</p>
+                <div class="debug-toggle" onclick="toggleDebug('urlJSON')">View Technical JSON</div>
+                <pre id="urlJSON" class="debug-pre hidden"></pre>
+            </div>
+        </div>
+
+        <div class="tab-content" id="image">
+            <div class="input-card">
+                <h3>Image Forgery Detection</h3>
+                <input type="file" id="imageInput" accept="image/*">
+                <button onclick="analyzeImage()" class="primary-btn">Verify Image</button>
+            </div>
+
+            <div id="imageResultCard" class="result-card hidden">
+                <div class="card-header">
+                    <span id="imageIcon" class="status-icon">🛡️</span>
+                    <h3 id="imageStatus">Analysis Ready</h3>
+                </div>
+                <div class="gauge-bg"><div id="imageGauge" class="gauge-fill"></div></div>
+                <p id="imageConfidence" class="confidence-text">Confidence: 0%</p>
+                <div class="debug-toggle" onclick="toggleDebug('imageJSON')">View Technical JSON</div>
+                <pre id="imageJSON" class="debug-pre hidden"></pre>
+            </div>
+        </div>
+
+        <div class="tab-content" id="video">
+            <div class="input-card">
+                <h3>Video Manipulation Analysis</h3>
+                <input type="file" id="videoInput" accept="video/*">
+                <button onclick="analyzeVideo()" class="primary-btn">Verify Video</button>
+            </div>
+
+            <div id="videoResultCard" class="result-card hidden">
+                <div class="card-header">
+                    <span id="videoIcon" class="status-icon">🛡️</span>
+                    <h3 id="videoStatus">Analysis Ready</h3>
+                </div>
+                <div class="gauge-bg"><div id="videoGauge" class="gauge-fill"></div></div>
+                <p id="videoConfidence" class="confidence-text">Confidence: 0%</p>
+                <div class="debug-toggle" onclick="toggleDebug('videoJSON')">View Technical JSON</div>
+                <pre id="videoJSON" class="debug-pre hidden"></pre>
+            </div>
+        </div>
+
+        <div class="tab-content" id="audio">
+            <div class="input-card">
+                <h3>Voice Cloning & Audio Detection</h3>
+                <input type="file" id="audioInput" accept="audio/*">
+                <button onclick="analyzeAudio()" class="primary-btn">Verify Audio</button>
+            </div>
+
+            <div id="audioResultCard" class="result-card hidden">
+                <div class="card-header">
+                    <span id="audioIcon" class="status-icon">🛡️</span>
+                    <h3 id="audioStatus">Analysis Ready</h3>
+                </div>
+                <div class="gauge-bg"><div id="audioGauge" class="gauge-fill"></div></div>
+                <p id="audioConfidence" class="confidence-text">Confidence: 0%</p>
+                <div class="debug-toggle" onclick="toggleDebug('audioJSON')">View Technical JSON</div>
+                <pre id="audioJSON" class="debug-pre hidden"></pre>
+            </div>
+        </div>
+
+    </main>
+
+    <footer>
+        <p>Security Analysis Powered by Hybrid ML Models (TF-IDF & Metadata Analysis)</p>
+    </footer>
+
+    <script src="script.js"></script>
 </body>
 </html>

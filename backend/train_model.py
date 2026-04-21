@@ -95,3 +95,11 @@ with open('backend/vectorizer.pkl', 'wb') as f:
 print("\nModel saved to backend/model.pkl")
 print("Vectorizer saved to backend/vectorizer.pkl")
 print("Training complete!")
+
+
+
+
+
+
+
+

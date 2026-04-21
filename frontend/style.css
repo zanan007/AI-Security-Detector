@@ -1,4 +1,4 @@
-body {
+/* body {
     font-family: Arial, sans-serif;
     background: #f5f7fa;
     padding: 20px;
@@ -69,4 +69,36 @@ pre {
     border-radius: 5px;
     margin-top: 15px;
     white-space: pre-wrap;
-}
+} */
+
+
+
+
+
+
+
+body { font-family: 'Segoe UI', sans-serif; background: #f4f7f6; text-align: center; padding: 40px; }
+.tabs { margin-bottom: 30px; }
+.tab { padding: 12px 24px; border: none; cursor: pointer; border-radius: 8px; margin: 0 5px; font-weight: bold; background: #e2e8f0; }
+.tab.active { background: #3182ce; color: white; }
+.tab-content { display: none; max-width: 700px; margin: auto; }
+.tab-content.active { display: block; }
+
+input { width: 70%; padding: 12px; border-radius: 8px; border: 1px solid #cbd5e0; margin-bottom: 10px; }
+button { padding: 12px 24px; background: #3182ce; color: white; border: none; border-radius: 8px; cursor: pointer; }
+
+/* Result Card Styling */
+.result-card { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); margin-top: 30px; text-align: left; border-left: 8px solid #cbd5e0; }
+.card-header { display: flex; align-items: center; gap: 15px; margin-bottom: 15px; }
+.card-header h3 { margin: 0; font-size: 1.5rem; }
+.risk-high { border-left-color: #e53e3e; }
+.risk-low { border-left-color: #38a169; }
+
+.gauge-bg { background: #edf2f7; height: 12px; border-radius: 10px; margin: 15px 0; overflow: hidden; }
+.gauge-fill { height: 100%; width: 0%; transition: width 0.8s ease-in-out; }
+.risk-high .gauge-fill { background: #e53e3e; }
+.risk-low .gauge-fill { background: #38a169; }
+
+.debug-toggle { color: #718096; font-size: 0.8rem; cursor: pointer; margin-top: 20px; text-decoration: underline; }
+pre { background: #1a202c; color: #48bb78; padding: 15px; border-radius: 8px; font-size: 0.8rem; overflow-x: auto; }
+.hidden { display: none; }
